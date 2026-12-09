@@ -31,7 +31,7 @@ jobs:
           java-version: 25
       - uses: gradle/actions/setup-gradle@v6
       - name: Build index.json
-        run: ./gradlew -p mod catalogIndex -q -PprofilesRepo="$GITHUB_WORKSPACE/profiles-repo" -Pwrite
+        run: mod/gradlew -p mod catalogIndex -q -PprofilesRepo="$GITHUB_WORKSPACE/profiles-repo" -Pwrite
       - name: Commit if changed
         working-directory: profiles-repo
         run: |

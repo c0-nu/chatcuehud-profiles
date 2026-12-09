@@ -28,7 +28,7 @@ jobs:
       - name: Check profiles
         run: |
           set -o pipefail
-          ./gradlew -p mod catalogIndex -q -PprofilesRepo="$GITHUB_WORKSPACE/profiles-repo" | tee result.txt
+          mod/gradlew -p mod catalogIndex -q -PprofilesRepo="$GITHUB_WORKSPACE/profiles-repo" | tee result.txt
       - name: Summary
         if: always()
         run: |
