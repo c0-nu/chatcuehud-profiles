@@ -1,0 +1,43 @@
+# main に入ったら profiles/index.json を作り直してコミットする（投稿する人は index.json を書かない）。
+name: index
+
+on:
+  push:
+    branches: [main]
+    paths: ['profiles/**', '!profiles/index.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: index
+  cancel-in-progress: false
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: profiles-repo
+      - uses: actions/checkout@v7
+        with:
+          repository: c0-nu/chatcuehud
+          path: mod
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Build index.json
+        run: ./gradlew -p mod catalogIndex -q -PprofilesRepo="$GITHUB_WORKSPACE/profiles-repo" -Pwrite
+      - name: Commit if changed
+        working-directory: profiles-repo
+        run: |
+          if git diff --quiet -- profiles/index.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profiles/index.json
+          git commit -m "index.json を更新"
+          git push

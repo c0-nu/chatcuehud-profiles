@@ -1,0 +1,21 @@
+CC0 1.0 Universal (public domain dedication)
+
+Every profile file in this repository (profiles/*.json) is dedicated to the public domain.
+By sending a profile here (for example with a pull request), you agree that your profile is
+dedicated to the public domain under CC0 1.0, and that you have the right to do so.
+
+To the extent possible under law, the contributors have waived all copyright and related or
+neighboring rights to these profile files. You can copy, modify, distribute and use them,
+even for commercial purposes, all without asking permission.
+
+Full legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Note: the messages these profiles look for are text shown by the servers they are written for.
+The dedication covers the rule files themselves, not those servers' games, names or trademarks.
+
+----
+
+このリポジトリのプロファイル（profiles/*.json）は、すべて CC0 1.0 でパブリックドメインに提供されています。
+ここへプロファイルを送る（プルリクエストなど）ことで、そのプロファイルを CC0 1.0 で提供すること、
+そしてあなたにその権利があることに同意したものとします。
+誰でも、許可を取らずに複製・改変・再配布・商用利用ができます。

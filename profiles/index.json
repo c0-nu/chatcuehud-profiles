@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "profiles": [
+    {
+      "id": "hypixel-healer",
+      "name": "hypixel-healer",
+      "description": "Hypixel SkyBlock Dungeons の Healer 用",
+      "servers": [
+        "hypixel.net"
+      ],
+      "rules": 3,
+      "version": "bd751b6ecc59fa93c7b4143dc73f995fd5bbe401343b3aec09f0d1c5e7a80d1c",
+      "size": 1249,
+      "changesChat": false
+    },
+    {
+      "id": "hypixel-skyblock",
+      "name": "hypixel-skyblock",
+      "description": "Hypixel SkyBlock 汎用（ダンジョン中心）。文言は Skytils / SkyHanni のソースと実際のチャットで確認したもの",
+      "servers": [
+        "hypixel.net"
+      ],
+      "rules": 11,
+      "version": "95ef61af8d2af1e807c194704d79e9a40b4092a27e28b2c30fc9e2489d4fd6ec",
+      "size": 4838,
+      "changesChat": false
+    }
+  ]
+}

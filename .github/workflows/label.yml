@@ -1,0 +1,37 @@
+# チャットを隠す・書き換えるプロファイルの PR に「changes-chat」ラベルを付ける。
+# pull_request_target で動くので、PR のコードは取り出さず・実行しない（ファイルの中身を API で読んで文字列を探すだけ）。
+name: label
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Look for chat-changing rules
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          found=0
+          for f in $(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[] | select(.status != "removed") | .filename'); do
+            if ! printf '%s' "$f" | grep -Eq '^profiles/[a-z0-9-]+\.json$'; then continue; fi
+            if gh api "repos/$HEAD_REPO/contents/$f?ref=$HEAD_SHA" --jq '.content' | base64 -d \
+                | grep -Eq '"cancelMessage"[[:space:]]*:[[:space:]]*true|"(chatReplace|chatColor)"[[:space:]]*:[[:space:]]*"'; then
+              found=1
+            fi
+          done
+          if [ "$found" = 1 ]; then
+            gh label create changes-chat --repo "$REPO" --color d93f0b --description "Hides or rewrites chat" --force
+            gh pr edit "$PR" --repo "$REPO" --add-label changes-chat
+          fi

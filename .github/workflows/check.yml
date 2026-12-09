@@ -1,0 +1,35 @@
+# プルリクエストのプロファイルを、MOD と同じ基準（c0-nu/chatcuehud の catalogIndex）で調べる。
+# PR のファイルはデータとして読むだけで、実行はしない。
+name: check
+
+on:
+  pull_request:
+    paths: ['profiles/**']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: profiles-repo
+      - uses: actions/checkout@v7
+        with:
+          repository: c0-nu/chatcuehud
+          path: mod
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Check profiles
+        run: |
+          set -o pipefail
+          ./gradlew -p mod catalogIndex -q -PprofilesRepo="$GITHUB_WORKSPACE/profiles-repo" | tee result.txt
+      - name: Summary
+        if: always()
+        run: |
+          { echo '```'; cat result.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
